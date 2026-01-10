@@ -27,6 +27,8 @@ option(ZLIB_INSTALL "Enable installation of zlib" ON)
 option(ZLIB_PREFIX "prefix for all types and library functions, see zconf.h.in"
        OFF)
 mark_as_advanced(ZLIB_PREFIX)
+option(ZLIB_INSTALL_DOCS "Enable installation of documentation files" OFF)
+option(ZLIB_INSTALL_LICENSES "Enable installation of license files" OFF)
 
 if(WIN32)
     option(ZLIB_INSTALL_COMPAT_DLL "Install a copy as zlib1.dll" ON)
@@ -297,20 +299,27 @@ if(ZLIB_INSTALL)
         FILES ${ZLIB_PUBLIC_HDRS}
         COMPONENT Development
         DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}")
-    install(
-        FILES zlib.3
-        COMPONENT Docs
-        DESTINATION "${CMAKE_INSTALL_MANDIR}/man3")
-    install(
-        FILES LICENSE
-              doc/algorithm.txt
-              doc/crc-doc.1.0.pdf
-              doc/rfc1950.txt
-              doc/rfc1951.txt
-              doc/rfc1952.txt
-              doc/txtvsbin.txt
-        COMPONENT Docs
-        DESTINATION "${CMAKE_INSTALL_DOCDIR}/zlib")
+
+    if(ZLIB_INSTALL_DOCS)
+        install(
+            FILES zlib.3
+            COMPONENT Docs
+            DESTINATION "${CMAKE_INSTALL_MANDIR}/man3")
+    endif()
+
+    if(ZLIB_INSTALL_LICENSES)
+        install(
+            FILES LICENSE
+                  doc/algorithm.txt
+                  doc/crc-doc.1.0.pdf
+                  doc/rfc1950.txt
+                  doc/rfc1951.txt
+                  doc/rfc1952.txt
+                  doc/txtvsbin.txt
+            COMPONENT Docs
+            DESTINATION "${CMAKE_INSTALL_DOCDIR}/zlib")
+    endif()
+
     install(
         FILES ${ZLIB_PC}
         COMPONENT Development
